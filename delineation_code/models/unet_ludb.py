@@ -52,6 +52,7 @@ class UNetECG(nn.Module):
         bottleneck = self.bottleneck(F.max_pool1d(enc4, 2))  # (batch, 512, l/16)
 
         # Decoder path with concatenations
+        # [ECG-5] 解码器沿通道拼接上采样特征与同尺度编码特征，再做两次卷积。
         dec4 = self.up4(bottleneck)  # (batch, 256, l/8)
         dec4 = self.dec4(torch.cat([dec4, enc4], dim=1))  # (batch, 512, l/8)
 
@@ -86,5 +87,6 @@ class BCEWithLogitsLoss(nn.Module):
                 f"Shape mismatch: inp.shape {inp.shape} vs target.shape {target.shape}"
             )
 
+        # [ECG-6] 无权重时，各通道平均 BCE 为 mean(softplus(z)-y*z)，输入为原始 logits。
         loss = self.loss_fn(inp, target)
         return loss

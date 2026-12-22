@@ -37,6 +37,7 @@ def unet_to_segments(target):
     if torch.is_floating_point(target):
         if target.min() < 0 or target.max() > 1:
             target = torch.sigmoid(target)
+        # [ECG-7] 浮点掩码以严格大于 0.5 为前景，再用一阶差分提取区间。
         target = (target > 0.5).to(torch.int32)
     else:
         target = target.to(torch.int32)
@@ -108,6 +109,7 @@ def unite_segments(segment_list, cfg):
     current_start = None
     current_end = None
 
+    # [ECG-8] 同类相邻片段间隔不超过阈值时合并，再丢弃过短片段。阈值单位为采样点。
     for label, start, end in segment_list:
         if current_label is None:
             current_label = label

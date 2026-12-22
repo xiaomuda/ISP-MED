@@ -74,6 +74,7 @@ class UnetDataloader(Dataset):
         if file_frequency == self.training_frequency:
             return mask
 
+        # [ECG-2] 标注换算 t'=round(t*f_out/f_in)，LUDB 从 500 Hz 到 1000 Hz 时乘 2。
         scale = self.training_frequency / file_frequency
         return [
             (target, int(round(start * scale)), int(round(end * scale)))
@@ -85,6 +86,7 @@ class UnetDataloader(Dataset):
         target = []
         symbols = wfdb_annotation.symbol
         samples = wfdb_annotation.sample
+        # [ECG-3] 只取三元组的起止时间。中间符号指定类别，峰坐标没有参与监督。
         for i in range(0, len(symbols), 3):
             triplet = symbols[i : i + 3]
             if len(triplet) == 3 and triplet[0] == "(" and triplet[2] == ")":
@@ -100,6 +102,7 @@ class UnetDataloader(Dataset):
             target = int(annotation[0])
             start = max(0, int(annotation[1]))
             end = min(record_len, int(annotation[2]))
+            # [ECG-4] y_c(t)=1{start<=t<end}，三个前景通道的并集取补集即背景。
             if target in (0, 1, 2):
                 annotation_mask[target, start:end] = 1
 

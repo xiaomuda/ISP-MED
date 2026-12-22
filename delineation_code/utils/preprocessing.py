@@ -14,6 +14,7 @@ def preprocess_ecg_record(
 
 def _z_norm(ecg_record: np.ndarray) -> np.ndarray:
     ecg_record = np.asarray(ecg_record, dtype=np.float32)
+    # [ECG-1] 逐导联 z=(x-均值)/总体标准差。标准差为零的导联保留下方初始化的零值。
     mean = ecg_record.mean(axis=1, keepdims=True)
     std = ecg_record.std(axis=1, keepdims=True)
 

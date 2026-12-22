@@ -1,0 +1,12 @@
+.local/
+__pycache__/
+*.pt
+*.pth
+*.npz
+*.dat
+*.hea
+/data/LUDB*/data/
+/submission/
+/release/
+*.log
+.env

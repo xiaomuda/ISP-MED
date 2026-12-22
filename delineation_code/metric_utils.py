@@ -92,6 +92,7 @@ def metrics_calculation(
             f"Overall statistics for {one_label}: tp = {overall_tp}, fp = {overall_fp}, fn = {overall_fn}"
         )
         if overall_tp:
+            # [ECG-9] 按边界分别汇总 TP/FP/FN，再求精确率、灵敏度及其调和平均 F1。
             ppv = overall_tp / (overall_tp + overall_fp)
             sensitivity = overall_tp / (overall_tp + overall_fn)
             f1 = (
@@ -100,6 +101,7 @@ def metrics_calculation(
                 else 0
             )
             if len(error_list) > 2:
+                # [ECG-10] e=参考减预测，只对匹配成功者计算均值及样本标准差（分母 n-1）。
                 mean_err = statistics.mean(error_list)
                 std_err = statistics.stdev(error_list)
                 print(
@@ -130,6 +132,7 @@ def check_label(label, one_label_true, window_tolerance, onset_ix):
     """
     if label:
         for l in one_label_true:
+            # [ECG-11] 严格小于容差。返回首个合格参考，调用方随即移除，避免重复命中。
             if abs(l[onset_ix] - label) < window_tolerance:
                 return l, l[onset_ix] - label
     return None, None
