@@ -22,13 +22,13 @@ pip install -r requirements.txt
 
 ## Download LUDB (PhysioNet)
 
-LUDB is the Lobachevsky University Database of electrocardiograms ([PhysioNet LUDB](XXXX)).
+LUDB is the Lobachevsky University Database of electrocardiograms ([PhysioNet LUDB](https://physionet.org/content/ludb/1.0.1/)).
 
 Mirror the release (creates `physionet.org/files/ludb/1.0.1/...` under the current directory):
 
 ```bash
 mkdir -p ludb_data && cd ludb_data
-wget -r -N -c -np XXXX
+wget -r -N -c -np https://physionet.org/files/ludb/1.0.1/
 cd ..
 ```
 

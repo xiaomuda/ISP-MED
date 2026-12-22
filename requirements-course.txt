@@ -1,0 +1,4 @@
+# Python 3.12. Quick replay (no GPU or model training).
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.1
