@@ -16,4 +16,4 @@
 
 逐项扫描的 II 导联 P 峰、T 峰和 QRS 起点已经逐点对照本地专家参考表。对比原项目按三项分组的结果，记录 104 按三项分组得到 2 段，逐项扫描得到 8 段。训练检查保留原分组方式。标注读取差异应单列对照，避免误计为算法改进。
 
-从课程项目根目录运行 D:/Anaconda3/envs/pytorch/python.exe -B -X utf8 experiments/unet_smoke.py。
+从课程项目根目录运行 python -B -X utf8 experiments/unet_smoke.py。

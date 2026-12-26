@@ -190,8 +190,8 @@ def report(best, history, hw, audit, masked, whole):
         "样本标准差分母为 TP−1。区间边界指标和另一个实验的 V1 峰值命中率不能直接比较。", "",
         "从项目根目录运行以下命令。第二行适用于已保留同一次训练权重与历史 CSV 的情况。", "",
         "~~~powershell",
-        "D:/Anaconda3/envs/pytorch/python.exe -B -X utf8 experiments/unet_eval.py",
-        "D:/Anaconda3/envs/pytorch/python.exe -B -X utf8 experiments/unet_eval.py --eval-only",
+        "python -B -X utf8 experiments/unet_eval.py",
+        "python -B -X utf8 experiments/unet_eval.py --eval-only",
         "~~~",
     ]
     (OUT / "unet_eval.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

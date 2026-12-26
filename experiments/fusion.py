@@ -76,7 +76,7 @@ def main():
     refs = {k: r for k, r in gate.rows(gate.DEFAULT / "complete_beats.csv", {"V1"}) if k[0] == gate.CHECK}
     assert len(decisions) == 1286 and len(refs) == 995 and set(refs) <= decisions.keys()
     with (OUT / "fusion_points.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["record", "context", "II_sample", "V1_original", "base38", "support", "prior", "both",
                          "expert_peak", "onset", "offset"])
         for k, choices in decisions.items():

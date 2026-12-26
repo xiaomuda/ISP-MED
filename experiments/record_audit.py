@@ -1,4 +1,4 @@
-"""Pair methods by LUDB record. Run with D:/Anaconda3/python.exe -B -X utf8 experiments/record_audit.py."""
+"""Pair methods by LUDB record. Run with python -B -X utf8 experiments/record_audit.py."""
 from collections import Counter
 
 import numpy as np
@@ -150,12 +150,12 @@ def report():
         "## 输入来源与解释边界", "",
         "- 训练用人工 P 标注定义选择标签。推理仅用两个导联的 p2 预测及 V1 候选的位置、类型、显著度。"
         "候选表中另有参考衍生列，本脚本和原选择函数均未将它们作为特征。完整 P 标注决定哪些拍计分，故无法据此估计无 P 误报。",
-        "- LUDB140 的预注册协议指定专家 QRS 锚点。将冻结输入与原始 .ii、.v1 文件逐条对照，"
+        "- LUDB140 的候选生成使用专家 QRS 锚点。将冻结输入与原始 .ii、.v1 文件逐条对照，"
         + "，".join(f"{ds} 的 II 和 V1 锚点分别有 {c['ii']}、{c['v1']} 个" for ds, c in anchors.items())
         + "，均与对应专家标记一致。这是给定 QRS 锚点后的离线选点分析。p2 会使用未来邻拍。",
         f"- 随机种子 {SEED}，有放回抽取 125 条记录并保留每条记录全部可评分拍，共 {N_RESAMPLES:,} 轮。"
         "训练集和模型固定，区间仅反映评估记录组成的变化。既有记录已多次用于探索，未计入调参、训练和反复比较的不确定性。",
-        "", "用项目根目录下的命令 `D:/Anaconda3/python.exe -B -X utf8 experiments/record_audit.py` 复算。",
+        "", "用项目根目录下的命令 `python -B -X utf8 experiments/record_audit.py` 复算。",
     ]
     out = gate.ROOT / "results" / "record_audit.md"
     out.parent.mkdir(exist_ok=True)

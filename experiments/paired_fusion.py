@@ -3,6 +3,7 @@ import csv
 from collections import defaultdict
 import numpy as np
 from record_audit import bootstrap, interval, N_RESAMPLES, SEED
+from unet_snapshot import is_course_snapshot
 from v1_gate import ROOT
 
 RESULTS = ROOT / "results"
@@ -13,6 +14,9 @@ LABELS = ("单阈值", "区间", "历史", "区间和历史")
 def paired(rows, tol):
     groups = defaultdict(list)
     for row in rows:
+        original, proposal = row["V1_original"], row["base38"]
+        assert all(row[key] in (original, proposal) for key in ("support", "prior"))
+        assert row["both"] == (proposal if row["support"] == row["prior"] == proposal else original)
         lo = max(row["onset"], 375, row["expert_peak"]-tol//2)
         hi = min(row["offset"], 4625, row["expert_peak"]+tol//2)
         base = lo <= row["V1_original"] <= hi
@@ -22,8 +26,11 @@ def paired(rows, tol):
     sizes = np.array([len(groups[r]) for r in sorted(groups)])
     sums = np.vstack([np.sum(groups[r], axis=0) for r in sorted(groups)])
     assert len(sizes) == 125 and sizes.sum() == 995
-    if tol == 20:
-        assert sums.sum(axis=0).tolist() == [722,727,721,720,47,30,31,20]
+    # Only support and both depend on the trained U-Net.
+    totals = sums.sum(axis=0)
+    assert totals[[0,2,4,6]].tolist() == {20: [722,721,47,31], 40: [827,824,43,28]}[tol]
+    if tol == 20 and is_course_snapshot():
+        assert totals.tolist() == [722,727,721,720,47,30,31,20]
     point, draws = bootstrap(sizes, sums)
     lines = []
     for i,j in ((1,0), (2,0), (3,0), (3,1)):

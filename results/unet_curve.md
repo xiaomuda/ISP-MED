@@ -32,5 +32,5 @@ BCE 是 P、QRS、T 和背景四个通道的平均二元交叉熵，越小越好
 在课程项目根目录执行以下命令。
 
 ~~~powershell
-D:/Anaconda3/envs/pytorch/python.exe -B -X utf8 experiments/unet_curve.py
+python -B -X utf8 experiments/unet_curve.py
 ~~~

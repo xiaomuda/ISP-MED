@@ -123,7 +123,7 @@ def report(history, calibrated, ids, hw, audit):
         + "".join(f"记录 {i} 按三项分组取 {n} 段，逐项扫描取 {m} 段。" for i, n, m in audit)
         + "该实验没有复现整篇论文的后处理或边界测评，也未保存权重。",
         "", "在课程项目根目录执行以下命令。", "", "~~~powershell",
-        "D:/Anaconda3/envs/pytorch/python.exe -B -X utf8 experiments/unet_curve.py", "~~~",
+        "python -B -X utf8 experiments/unet_curve.py", "~~~",
     ]
     out = ROOT / "results" / "unet_curve.md"
     out.parent.mkdir(exist_ok=True)

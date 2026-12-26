@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+research_agent/*.json text eol=lf
+research_agent/*.jsonl text eol=lf
+results/fusion_points.csv text eol=lf
