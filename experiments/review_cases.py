@@ -102,4 +102,7 @@ if __name__ == "__main__":
     cache = ROOT / ".local" / "review_examples.json"
     cache.parent.mkdir(exist_ok=True)
     cache.write_text(json.dumps(chosen, separators=(",", ":")), encoding="utf-8")
+    template = (ROOT / "scripts" / "review-template.html").read_text(encoding="utf-8")
+    (ROOT / "docs" / "review.html").write_text(
+        template.replace("__CASES__", cache.read_text(encoding="utf-8")), encoding="utf-8")
     print(f"LUDB60: {len(records)} scores, {len(chosen)} review examples. {output}")

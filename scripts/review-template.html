@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V1 导联 P 峰选点练习</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0;background:#f2f6f7;color:#132f41}
+main{max-width:1000px;margin:auto;padding:32px 24px 48px}header,nav,.choices,.key,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,nav{justify-content:space-between}h1{margin:0 0 5px;font-size:clamp(23px,3vw,34px);letter-spacing:-.6px}h2{margin:0;font-size:19px}p{margin:4px 0 12px}
+header{margin-bottom:18px}header span,small,footer{color:#4f6472;font-size:14px}b{color:#126c66}a{color:#0b6d70}button{border:1px solid #b9cbd0;background:white;padding:9px 15px;border-radius:7px;font:inherit;cursor:pointer;color:inherit}
+button:hover{background:#e2f2ef}button:disabled{opacity:.45;cursor:default}article{background:white;box-shadow:0 2px 9px #233a4510;border:1px solid #d9e4e6;padding:21px;border-radius:14px}
+nav{padding-bottom:18px}#chart{display:block;width:100%}.key{font-size:14px;color:#3a5364;margin:6px 0 17px}
+.choices{border-top:1px solid #e4eaeb;padding:17px 0 0}
+#ans{margin-top:18px;background:#eff7f5;padding:14px;border-radius:8px}
+#ans p{margin:4px 0}footer{align-items:flex-start;margin-top:18px}footer div{max-width:710px}
+button.active{background:#123853;color:white}.a{color:#366dbe}.b{color:#b95114}.r{color:#117566}
+@media(max-width:570px){main{padding:14px 7px}article{padding:12px}button{font-size:15px;padding:10px}.choices,.key{gap:10px}.choices strong{width:100%}}
+</style></head>
+<body><main>
+<header><div><b>LUDB60　/　II 与 V1 导联</b><h1>这一拍，应该换掉 V1 原来的 P 峰吗？</h1><span>10 个开发集例子，来自按记录划分的五折验证。先独立选点，再对照专家标注。</span></div></header>
+<article>
+<nav><div><h2 id="rid"></h2><small id="index"></small></div><div><button id="prev">上一例</button> <button id="next">下一例</button></div></nav>
+<svg id="chart" role="img" aria-label="同一心拍的 II 和 V1 原始波形，横轴为记录内时间，纵轴为微伏"></svg>
+<div class="key"><span>┆ II 预测时间</span><strong class="a">● A　V1 原点</strong><strong class="b">◆ B　II 引导的建议</strong><strong id="expertKey" class="r" hidden>┃ 专家峰位及 P 波区间</strong></div>
+<div class="choices"><strong>你的判断</strong><button data-pick="p2">保留 A</button><button data-pick="suggested">改为 B</button><button data-pick="unsure">暂不判断</button><button id="reset" hidden>隐藏参考</button></div>
+<div id="ans" hidden aria-live="polite"></div>
+</article>
+<footer><div>横轴为记录起点后的毫秒数。两条波形共享时间轴，振幅分开标尺。仅当点落在人工 P 波区间内且距参考峰不超过 20 ms 时才计为命中。样例经挑选，用于讲解取舍，不能估计总体准确率。</div><a href="https://physionet.org/content/ludb/1.0.1/">LUDB 1.0.1 来源</a></footer>
+</main>
+<script type="application/json" id="cases">__CASES__</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el('cases').textContent), svg=el('chart');
+let idx=0,pick=null;
+function draw(){
+ const d=data[idx], w=Math.max(250,svg.clientWidth), h=367,left=49,right=w-16,small=w<500;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const X=s=>left+(right-left)*(s-d.start)/(d.ii.length-1);
+ const ink='#153e57',gray='#536976', a='#366dbe',b='#ba5518',g='#08786a';
+ let html='';
+ const line=(x,y,r,t,color,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+r+'" y2="'+t+'" stroke="'+color+'" stroke-width="1.2" stroke-dasharray="'+dash+'"/>';
+ const label=(x,y,t,c=gray,an='middle',sz=12)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+an+'" fill="'+c+'" font-size="'+sz+'">'+t+'</text>';
+ let tick=(d.ii.length-1)*2/(small?4:8);
+ tick=[10,20,25,40,50,75,100,150].find(v=>v>=tick)||200;
+ for(let ms=Math.ceil(2*d.start/tick)*tick;ms<=2*(d.start+d.ii.length-1);ms+=tick){
+   const x=X(ms/2); html+=line(x,31,x,319,'#dfe8ed')+label(x,338,ms);
+ }
+ html+=label((left+right)/2,363,'记录时间（ms）');
+ for(const [i,lead] of ['ii','v1'].entries()){
+  const trace=d[lead], lo=Math.min(...trace),hi=Math.max(...trace),y0=39+i*170;
+  const Y=v=>y0+104*(hi-v)/Math.max(1,hi-lo);
+  html+=label(left,y0-15,lead.toUpperCase()+'  /  μV',ink,'start',14);
+  if(i===1 && pick){
+    html+='<rect x="'+X(d.onset)+'" y="'+(y0-8)+'" width="'+(X(d.offset)-X(d.onset))+'" height="120" fill="#d6efe9"/>';
+  }
+  for(let v of [lo,Math.round((lo+hi)/2),hi])html+=line(left,Y(v),right,Y(v),'#dfe8ed')+label(left-8,Y(v)+4,v,gray,'end');
+  html+=line(X(d.II),y0-7,X(d.II),y0+113,gray,'4 4');
+  if(i===1 && pick)html+=line(X(d.expert),y0-7,X(d.expert),y0+113,g);
+  html+='<path d="'+trace.map((v,j)=>(j?'L':'M')+X(j+d.start)+' '+Y(v)).join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="2.1" stroke-linejoin="round"/>';
+  const marker=(s,color,shape)=>{let x=X(s),y=Y(trace[s-d.start]);return shape==='square'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" transform="rotate(45 '+x+' '+y+')" fill="'+color+'" stroke="white"/>':'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+color+'" stroke="white" stroke-width="1.5"/>';};
+  html+=i===0?marker(d.II,gray):marker(d.p2,a)+marker(d.suggested,b,'square');
+ }
+ svg.innerHTML=html;
+}
+function update(){
+ const d=data[idx], ms=s=>2*s+' ms';
+ el('rid').textContent='记录 '+d.record+'　心拍索引 '+d.context;
+ el('index').textContent='第 '+(idx+1)+' / '+data.length+' 例　·　第 '+d.fold+' 折　·　II 预测 '+ms(d.II);
+ el('prev').disabled=idx===0;el('next').disabled=idx===data.length-1;
+ el('ans').hidden=el('reset').hidden=el('expertKey').hidden=!pick;
+ document.querySelectorAll('[data-pick]').forEach(btn=>btn.classList.toggle('active',btn.dataset.pick===pick));
+ if(pick){
+  const diff=s=>ms(Math.abs(s-d.expert)),name=s=>s===d.p2?'A':'B';
+  const desc=(m,key)=>m+'选 '+name(d[key])+'（'+(d[key+'_hit']?'命中':'未命中')+'）';
+  const review=pick==='unsure'?'参考结果':(d[pick+'_hit']?'你的选择命中':'你的选择未命中');
+  el('ans').innerHTML='<strong>'+review+'　专家峰位 '+ms(d.expert)+'</strong><p>A 的误差 '+diff(d.p2)+'，B 的误差 '+diff(d.suggested)+'。原点与 II 相距 '+ms(Math.abs(d.p2-d.II))+'。</p><p>'+desc('本折 '+d.threshold_ms+' ms 规则','threshold')+'，'+desc('逻辑回归','logistic')+'。</p>';
+ }else{el('ans').textContent='';}
+ draw();
+}
+el('next').onclick=()=>{if(idx<data.length-1)idx++;pick=null;update()};
+el('prev').onclick=()=>{if(idx>0)idx--;pick=null;update()};
+el('reset').onclick=()=>{pick=null;update()};
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pick=b.dataset.pick;update()});
+new ResizeObserver(draw).observe(svg);update();
+</script></body></html>
