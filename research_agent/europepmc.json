@@ -1,0 +1,227 @@
+{
+  "at_utc": "2026-12-22T02:16:36+00:00",
+  "queries": {
+    "lead": {
+      "query": "TITLE_ABS:(\"P wave\" OR \"P-wave\") AND TITLE_ABS:(multilead OR \"multi-lead\" OR \"cross-lead\") AND TITLE_ABS:(detection OR delineation OR localization)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22P+wave%22+OR+%22P-wave%22%29+AND+TITLE_ABS%3A%28multilead+OR+%22multi-lead%22+OR+%22cross-lead%22%29+AND+TITLE_ABS%3A%28detection+OR+delineation+OR+localization%29&format=json&pageSize=8",
+      "count": 8,
+      "hits": [
+        {
+          "id": "MED:42314562",
+          "year": "2026",
+          "title": "Clinically-aligned explainable AI for atrial fibrillation detection: A U-Net inspired multi-lead ECG analysis framework.",
+          "doi": "10.1016/j.cmpb.2026.109474",
+          "url": "https://europepmc.org/article/MED/42314562"
+        },
+        {
+          "id": "MED:40648365",
+          "year": "2025",
+          "title": "Atrial Fibrillation and Atrial Flutter Detection Using Deep Learning.",
+          "doi": "10.3390/s25134109",
+          "url": "https://europepmc.org/article/MED/40648365"
+        },
+        {
+          "id": "MED:33922870",
+          "year": "2021",
+          "title": "Diagnostic Interpretation of Non-Uniformly Sampled Electrocardiogram.",
+          "doi": "10.3390/s21092969",
+          "url": "https://europepmc.org/article/MED/33922870"
+        },
+        {
+          "id": "MED:29792645",
+          "year": "2017",
+          "title": "[A Novel and Fast P Wave Detection Algorithm in ECG Signals].",
+          "doi": "",
+          "url": "https://europepmc.org/article/MED/29792645"
+        },
+        {
+          "id": "MED:19692287",
+          "year": "2009",
+          "title": "A robust wavelet-based multi-lead Electrocardiogram delineation algorithm.",
+          "doi": "10.1016/j.medengphy.2009.07.017",
+          "url": "https://europepmc.org/article/MED/19692287"
+        },
+        {
+          "id": "MED:28980979",
+          "year": "2017",
+          "title": "Electrocardiogram modeling during paroxysmal atrial fibrillation: application to the detection of brief episodes.",
+          "doi": "10.1088/1361-6579/aa9153",
+          "url": "https://europepmc.org/article/MED/28980979"
+        },
+        {
+          "id": "MED:17281082",
+          "year": "2005",
+          "title": "Detection of Multilead ECG Character Points and Assessment Based on a Reference Database.",
+          "doi": "10.1109/iembs.2005.1615312",
+          "url": "https://europepmc.org/article/MED/17281082"
+        },
+        {
+          "id": "MED:18002378",
+          "year": "2007",
+          "title": "An algorithm for phase-space detection of the P characteristic points.",
+          "doi": "10.1109/iembs.2007.4352712",
+          "url": "https://europepmc.org/article/MED/18002378"
+        }
+      ]
+    },
+    "pair": {
+      "query": "TITLE_ABS:(\"P wave\" OR \"P-wave\") AND TITLE_ABS:(\"lead II\" AND V1) AND TITLE_ABS:(algorithm OR delineation OR detection)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22P+wave%22+OR+%22P-wave%22%29+AND+TITLE_ABS%3A%28%22lead+II%22+AND+V1%29+AND+TITLE_ABS%3A%28algorithm+OR+delineation+OR+detection%29&format=json&pageSize=8",
+      "count": 2,
+      "hits": [
+        {
+          "id": "MED:42929310",
+          "year": "2026",
+          "title": "Electrocardiographic screening for left atrial enlargement in dogs: derivation and validation of an algorithm combining lead II P-wave duration and the Morris index.",
+          "doi": "10.1139/cjpp-2026-0057",
+          "url": "https://europepmc.org/article/MED/42929310"
+        },
+        {
+          "id": "MED:31440830",
+          "year": "2020",
+          "title": "The P wave morphology in lead V7 on the synthesized 18-lead ECG is a useful parameter for identifying arrhythmias originating from the right inferior pulmonary vein.",
+          "doi": "10.1007/s00380-019-01483-1",
+          "url": "https://europepmc.org/article/MED/31440830"
+        }
+      ]
+    },
+    "history": {
+      "query": "TITLE_ABS:(\"P wave detection\" OR \"P-wave detection\") AND TITLE_ABS:(adaptive OR template OR interval OR tracking)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22P+wave+detection%22+OR+%22P-wave+detection%22%29+AND+TITLE_ABS%3A%28adaptive+OR+template+OR+interval+OR+tracking%29&format=json&pageSize=8",
+      "count": 18,
+      "hits": [
+        {
+          "id": "MED:42783148",
+          "year": "2026",
+          "title": "Interval-Level Validation of a Wearable Dry-Electrode ECG Biosensor Platform: A Proof-of-Concept Study.",
+          "doi": "10.3390/bios16090481",
+          "url": "https://europepmc.org/article/MED/42783148"
+        },
+        {
+          "id": "MED:42342760",
+          "year": "2026",
+          "title": "Cross-domain transfer learning strategy enhances interpretability of deep learning model explanations.",
+          "doi": "10.1038/s41598-026-59076-8",
+          "url": "https://europepmc.org/article/MED/42342760"
+        },
+        {
+          "id": "PPR:PPR1253738",
+          "year": "2026",
+          "title": "Cross-Domain Transfer Learning Strategy Enhances Interpretability of Deep Learning Model Explanations",
+          "doi": "10.21203/rs.3.rs-9615153/v1",
+          "url": "https://europepmc.org/article/PPR/PPR1253738"
+        },
+        {
+          "id": "MED:41604721",
+          "year": "2026",
+          "title": "A portable system for non-invasive cardiovascular monitoring in older adults: design and validation.",
+          "doi": "10.1088/2057-1976/ae3e9d",
+          "url": "https://europepmc.org/article/MED/41604721"
+        },
+        {
+          "id": "MED:33747666",
+          "year": "2019",
+          "title": "An Accurate QRS complex and P wave Detection in ECG Signals using Complete Ensemble Empirical Mode Decomposition Approach.",
+          "doi": "10.1109/access.2019.2939943",
+          "url": "https://europepmc.org/article/MED/33747666"
+        },
+        {
+          "id": "MED:37451229",
+          "year": "2023",
+          "title": "Event-based sampled ECG morphology reconstruction through self-similarity.",
+          "doi": "10.1016/j.cmpb.2023.107712",
+          "url": "https://europepmc.org/article/MED/37451229"
+        },
+        {
+          "id": "MED:39066042",
+          "year": "2024",
+          "title": "Delineation of 12-Lead ECG Representative Beats Using Convolutional Encoder-Decoders with Residual and Recurrent Connections.",
+          "doi": "10.3390/s24144645",
+          "url": "https://europepmc.org/article/MED/39066042"
+        },
+        {
+          "id": "MED:39650275",
+          "year": "2024",
+          "title": "Digital Electrocardiographic Complex for Risk Stratification of Paroxysmal Atrial Fibrillation.",
+          "doi": "10.17691/stm2024.16.3.05",
+          "url": "https://europepmc.org/article/MED/39650275"
+        }
+      ]
+    },
+    "mask": {
+      "query": "TITLE_ABS:(\"ECG delineation\" OR \"electrocardiogram delineation\") AND TITLE_ABS:(segmentation OR \"U-Net\" OR \"encoder-decoder\")",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22ECG+delineation%22+OR+%22electrocardiogram+delineation%22%29+AND+TITLE_ABS%3A%28segmentation+OR+%22U-Net%22+OR+%22encoder-decoder%22%29&format=json&pageSize=8",
+      "count": 11,
+      "hits": [
+        {
+          "id": "MED:42456448",
+          "year": "2026",
+          "title": "GLF-Net: A quasi-periodic prior-guided waveform segmentation network for ECG delineation.",
+          "doi": "10.1016/j.artmed.2026.103485",
+          "url": "https://europepmc.org/article/MED/42456448"
+        },
+        {
+          "id": "MED:38319768",
+          "year": "2024",
+          "title": "ECGVEDNET: A Variational Encoder-Decoder Network for ECG Delineation in Morphology Variant ECGs.",
+          "doi": "10.1109/tbme.2024.3363077",
+          "url": "https://europepmc.org/article/MED/38319768"
+        },
+        {
+          "id": "MED:39066042",
+          "year": "2024",
+          "title": "Delineation of 12-Lead ECG Representative Beats Using Convolutional Encoder-Decoders with Residual and Recurrent Connections.",
+          "doi": "10.3390/s24144645",
+          "url": "https://europepmc.org/article/MED/39066042"
+        },
+        {
+          "id": "MED:38870233",
+          "year": "2024",
+          "title": "Deep learning based ECG segmentation for delineation of diverse arrhythmias.",
+          "doi": "10.1371/journal.pone.0303178",
+          "url": "https://europepmc.org/article/MED/38870233"
+        },
+        {
+          "id": "MED:35366468",
+          "year": "2022",
+          "title": "ECG_SegNet: An ECG delineation model based on the encoder-decoder structure.",
+          "doi": "10.1016/j.compbiomed.2022.105445",
+          "url": "https://europepmc.org/article/MED/35366468"
+        },
+        {
+          "id": "MED:39369633",
+          "year": "2024",
+          "title": "Abnormal recognition-assisted and onset-offset aware network for pathological wearable ECG delineation.",
+          "doi": "10.1016/j.artmed.2024.102992",
+          "url": "https://europepmc.org/article/MED/39369633"
+        },
+        {
+          "id": "MED:36584187",
+          "year": "2022",
+          "title": "DAE-ConvBiLSTM: End-to-end learning single-lead electrocardiogram signal for heart abnormalities detection.",
+          "doi": "10.1371/journal.pone.0277932",
+          "url": "https://europepmc.org/article/MED/36584187"
+        },
+        {
+          "id": "MED:37507698",
+          "year": "2023",
+          "title": "Improved delineation model of a standard 12-lead electrocardiogram based on a deep learning algorithm.",
+          "doi": "10.1186/s12911-023-02233-0",
+          "url": "https://europepmc.org/article/MED/37507698"
+        }
+      ]
+    },
+    "veto": {
+      "query": "TITLE_ABS:(\"P wave\" OR \"P-wave\") AND TITLE_ABS:(\"ECG delineation\" OR \"ECG segmentation\") AND TITLE_ABS:(rejection OR \"confidence\" OR \"interlead\" OR \"inter-lead\" OR \"time lag\")",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22P+wave%22+OR+%22P-wave%22%29+AND+TITLE_ABS%3A%28%22ECG+delineation%22+OR+%22ECG+segmentation%22%29+AND+TITLE_ABS%3A%28rejection+OR+%22confidence%22+OR+%22interlead%22+OR+%22inter-lead%22+OR+%22time+lag%22%29&format=json&pageSize=8",
+      "count": 0,
+      "hits": []
+    },
+    "combined": {
+      "query": "TITLE_ABS:(\"P wave\" OR \"P-wave\") AND TITLE_ABS:(multilead OR \"cross-lead\" OR \"interlead\" OR \"multi-lead\") AND TITLE_ABS:(segmentation OR mask) AND TITLE_ABS:(\"time lag\" OR \"time difference\" OR \"history\" OR \"hysteresis\" OR \"fallback\")",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22P+wave%22+OR+%22P-wave%22%29+AND+TITLE_ABS%3A%28multilead+OR+%22cross-lead%22+OR+%22interlead%22+OR+%22multi-lead%22%29+AND+TITLE_ABS%3A%28segmentation+OR+mask%29+AND+TITLE_ABS%3A%28%22time+lag%22+OR+%22time+difference%22+OR+%22history%22+OR+%22hysteresis%22+OR+%22fallback%22%29&format=json&pageSize=8",
+      "count": 0,
+      "hits": []
+    }
+  }
+}
