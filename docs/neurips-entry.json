@@ -1,0 +1,16 @@
+{
+  "source": "https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json",
+  "checked": "2026-12-22",
+  "fields": {
+    "id": 138906,
+    "name": "ECG Dataset with Multi-Expert Annotations and Delineations",
+    "decision": "Accept (poster)",
+    "session": "Sydney Poster Session 3",
+    "eventtype": "Poster",
+    "sourceurl": "https://openreview.net/group?id=NeurIPS.cc/2026/Evaluations_and_Datasets_Track",
+    "virtualsite_url": "/virtual/2026/poster/138906",
+    "paper_url": "https://openreview.net/forum?id=xkNSMx4swk",
+    "paper_pdf_url": null,
+    "poster_position": "#S1914"
+  }
+}

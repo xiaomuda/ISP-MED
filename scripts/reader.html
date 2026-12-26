@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心拍基准点定位中的跨导联选点 · ISP-MED 课程报告</title>
+<style>
+:root{--ink:#132e40;--text:#294454;--teal:#006d65;--rule:#d9e4e7;scroll-padding-top:24px}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:#fff;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+body:before{content:"";display:block;height:6px;background:var(--teal)}
+.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:255px minmax(0,1fr);gap:54px;padding:50px 38px 86px}
+aside{align-self:start;position:sticky;top:40px}nav{border-left:1px solid var(--rule);margin:17px 0 26px}
+nav a{display:block;font-size:15px;line-height:1.6;padding:8px 14px;text-decoration:none;color:#4e6573}
+nav a:hover,nav a.sel{border-left:3px solid var(--teal);margin-left:-2px;background:#eef7f4;color:var(--teal)}
+aside b{letter-spacing:.04em;color:var(--ink)}aside p{font-size:14px;color:#637987;line-height:1.7}
+a{color:var(--teal);text-decoration-color:#91bdb5;text-underline-offset:.21em;overflow-wrap:anywhere}
+a:hover{color:#994818}
+button{cursor:pointer;color:var(--teal);font:inherit;border:1px solid #98b0b7;border-radius:5px;padding:5px 13px;background:white}
+h1,h2,h3,strong{color:var(--ink)}h1{font-size:clamp(28px,3.05vw,42px);margin:0 0 6px;line-height:1.3;letter-spacing:-.02em}
+h1+p{margin:10px 0 4px;font-size:20px}h1+p strong{font-weight:500;color:var(--teal)}
+h1+p+p{color:#637987;font-size:15px;margin:0 0 20px}
+h1+p+p+p{font-size:15px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:0 0 25px;line-height:2.1}
+h2{font-size:26px;margin:50px 0 18px;padding-top:22px;border-top:2px solid #bfd7d4;line-height:1.45}
+h3{font-size:21px;margin:25px 0 10px}p,ol{margin:14px 0}li{padding:0 0 10px}li::marker{font-weight:bold;color:var(--teal)}
+img{display:block;width:100%;margin:22px auto 9px;cursor:zoom-in}
+p:has(img)+p.caption{color:#506872;font-size:15px}
+table{border-collapse:collapse;font-size:15px;line-height:1.7;width:100%;min-width:600px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:#e4f2ee;color:#07534b;font-weight:650}tr:nth-child(even){background:#f7fafb}
+td:first-child{min-width:112px;font-weight:560;color:var(--ink)}.scroll{overflow-x:auto;margin:20px 0}
+td a[href*="#L"]{white-space:nowrap}
+code,pre{font: .92em/1.8 Consolas,"Microsoft YaHei",monospace}code{background:#eff4f6;border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}
+pre{background:#f1f5f6;padding:13px 19px;overflow:auto;border-left:3px solid #578a87;margin:15px 0}pre code{background:none;font-size:inherit;padding:0}
+dialog{width:min(94vw,1140px);padding:22px;border:0;background:#fff;border-radius:10px;color:var(--ink)}
+dialog::backdrop{background:rgba(11,32,45,.65)}dialog div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog b{overflow-wrap:anywhere}dialog img{margin:14px 0 0;cursor:zoom-out;max-height:74vh;object-fit:contain}
+dialog pre{max-height:68vh;font-size:15px;margin-bottom:0}dialog pre span{color:#8097a0;user-select:none;margin-right:20px}
+dialog pre em{font-style:normal;color:var(--teal);font-weight:bold}button:focus-visible,a:focus-visible{outline:2px solid #ae6125}
+@media(min-width:1001px){nav a{padding:8px 10px;font-size:14px}}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);padding:28px 5%;gap:12px}aside{position:static}aside b,aside nav,aside p{display:none}aside button{font-size:14px;float:right}h2{font-size:23px}body{font-size:16px}}
+@media(max-width:570px){h1{font-size:clamp(19px,6.1vw,31px)}h1+p,h1+p+p{line-height:1.6;text-wrap:balance}h1+p+p+p a{white-space:nowrap}.layout{padding-top:16px}aside{display:none}dialog{padding:12px}dialog button{white-space:nowrap}dialog pre{font-size:13px}dialog img{max-height:78vh;object-fit:contain}}
+@media print{body{font-size:10pt;line-height:1.55}.layout{display:block;padding:0}aside,dialog,body:before{display:none}a{color:inherit;text-decoration:none}pre{white-space:pre-wrap}table{min-width:0;font-size:8pt}tr,pre,img{break-inside:avoid}h2,h3{break-after:avoid}h2{font-size:16pt;margin:1em 0 .5em}.scroll{overflow:visible}td a[href*="#L"]{white-space:normal}}
+</style>
+</head>
+<body id="top"><div class="layout">
+<aside><b>ISP-MED　课程报告</b>
+<nav>%%INDEX%%</nav>
+<p>点击图片可放大。点击公式表中的行号可查看本次实验使用的源码。</p>
+<button onclick="window.print()">打印报告</button></aside>
+<main>%%ARTICLE%%</main>
+</div>
+<dialog id="detail"><div><b id="label"></b><button id="close">关闭</button></div>
+<pre id="snippet" hidden></pre><img id="zoom" hidden alt="放大图" style="display:none"></dialog>
+<script type="application/json" id="code">%%CODE%%</script>
+<script>
+const select=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const data=JSON.parse(select('#code').textContent), modal=select('#detail'), titleEl=select('#label'), pre=select('#snippet'), zoom=select('#zoom');
+for(const a of all('main a[href*="#L"]')){
+ const chunk=data[a.getAttribute('href')]; if(!chunk) continue;
+ a.title='查看源码片段';
+ a.onclick=ev=>{
+   ev.preventDefault(); titleEl.textContent=chunk.path+'　'+chunk.start+'–'+chunk.stop;
+   pre.replaceChildren();zoom.style.display='none';pre.hidden=false;
+   for(const [idx,line] of chunk.lines.entries()){
+     let n=document.createElement('span'); n.textContent=String(chunk.start+idx).padStart(3);pre.append(n);
+     let code=document.createElement(line.trim().startsWith('#')?'em':'code');
+     code.textContent=line+'\n';pre.append(code);
+   }
+   modal.showModal();pre.scrollTop=pre.scrollLeft=0;
+ };
+}
+for(const p of all('main p')) if(/^图 [12]/.test(p.textContent))p.classList.add('caption');
+for(const img of all('main img')){
+ img.tabIndex=0;img.onclick=()=>{titleEl.textContent=img.alt;zoom.src=img.src;zoom.hidden=false;zoom.style.display='block';pre.hidden=true;modal.showModal()};
+ img.onkeydown=e=>{if(e.key==='Enter')img.click()};
+}
+zoom.onclick=select('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const titles=all('h2'),nav=all('nav a');
+function update(){let current=titles.filter(h=>h.getBoundingClientRect().top<=86).length-1;nav.forEach((a,i)=>a.classList.toggle('sel',i===current))}
+addEventListener('scroll',update,{passive:true});update()
+</script></body></html>
